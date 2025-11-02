@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Not Found - 404</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff;
+            color: #111;
+            text-align: center;
+            margin: 0;
+            padding: 100px 20px;
+        }
+
+        h1 {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            color: #b12704;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        a.home-link {
+            display: inline-block;
+            background-color: #ffa41c;
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        a.home-link:hover {
+            background-color: #f08804;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>404</h1>
+    <h2>Oops! Page Not Found.</h2>
+    <p>Sorry, the page you are looking for does not exist.</p>
+    <a href="{{ url_for('index') }}" class="home-link">Return to Homepage</a>
+</body>
+
+</html>

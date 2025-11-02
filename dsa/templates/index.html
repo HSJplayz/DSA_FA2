@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Amazon Store</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+            color: #111;
+        }
+        header {
+            background-color: #232f3e;
+            padding: 15px 30px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #111;
+        }
+        form {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+        select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #fff;
+            min-width: 170px;
+        }
+        button {
+            padding: 8px 18px;
+            border: none;
+            background-color: #febd69;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #f3a847;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.3s ease;
+            user-select: none;
+            cursor: pointer;
+            color: inherit;
+            text-decoration: none;
+        }
+        .product-card:hover {
+            box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+        }
+        .product-image {
+            width: 100%;
+            height: 160px;
+            margin-bottom: 15px;
+            background-color: #eaeaea;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            color: #555;
+        }
+        .product-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #222;
+            flex-grow: 1;
+        }
+        .product-description {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #444;
+        }
+        .product-detail {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .availability {
+            color: #007600;
+            font-weight: 600;
+        }
+        .unavailable {
+            color: #d00;
+            font-weight: 600;
+        }
+        .product-rating {
+            color: #ffaa00;
+            margin-bottom: 6px;
+        }
+        .product-brand {
+            font-style: italic;
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        footer {
+            background-color: #232f3e;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            form {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        My Simple Amazon Store
+    </header>
+    <main>
+        <h1>Products</h1>
+        <form method="post" aria-label="Sort products">
+            <label for="sort_key">Sort by:</label>
+            <select id="sort_key" name="sort_key" onchange="this.form.submit()">
+                <option value="reviews" {% if sort_key == 'reviews' %}selected{% endif %}>Reviews</option>
+                <option value="price" {% if sort_key == 'price' %}selected{% endif %}>Price</option>
+                <option value="availability" {% if sort_key == 'availability' %}selected{% endif %}>Availability</option>
+                <option value="delivery_time" {% if sort_key == 'delivery_time' %}selected{% endif %}>Delivery Time</option>
+            </select>
+            <noscript><button type="submit">Sort</button></noscript>
+        </form>
+
+        <div class="products-grid">
+            {% for product in products %}
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card" aria-label="View details for {{ product.name }}">
+                <div class="product-image">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" style="width:100%; height:160px; object-fit: contain;" />
+                </div>
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-brand">Brand: {{ product.brand }}</div>
+                <div class="product-description">{{ product.description }}</div>
+                <div class="product-rating">⭐ {{ product.rating }} ({{ product.reviews }} reviews)</div>
+                <div class="product-detail">
+                    Availability:
+                    <span class="{{ 'availability' if product.availability > 0 else 'unavailable' }}">
+                        {{ 'In Stock (' ~ product.availability ~ ')' if product.availability > 0 else 'Out of Stock' }}
+                    </span>
+                </div>
+                <div class="product-detail">Price: ₹{{ product.price }}</div>
+                <div class="product-detail">Delivery Time: {{ product.delivery_time }} day{{ 's' if product.delivery_time > 1 else '' }}</div>
+            </a>
+            {% endfor %}
+        </div>
+    </main>
+    <footer>
+        &copy; 2025 My Simple Amazon Store. All rights reserved.
+    </footer>
+</body>
+
+</html>
